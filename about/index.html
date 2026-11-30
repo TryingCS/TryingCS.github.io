@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title data-i18n="about.title">Kissou's space</title>
+    <title data-i18n="about.title">About - Kissou's space</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <link rel="stylesheet" href="/assets/css/style.css">
     <script src="/assets/js/i18n.js"></script>
@@ -47,14 +47,40 @@
     </nav>
 
     <main class="container about">
-        <header class="hero about-hero">
-            <h1 data-i18n="about.heading">About</h1>
-            <p class="subtitle" data-i18n="about.subtitle">A bit about me, and where to find me online.</p>
+        <header class="about-hero">
+            <p class="about-eyebrow" data-i18n="about.eyebrow">About me</p>
+            <h1 data-i18n="about.heading">Hi, I'm Belkais.</h1>
+            <p class="about-lede" data-i18n="about.subtitle">I'm from Algeria, and I build things for the web in Arabic and English.</p>
         </header>
 
+        <section class="about-facts" aria-labelledby="about-facts-title">
+            <h2 class="about-section-title" id="about-facts-title" data-i18n="about.factsTitle">At a glance</h2>
+            <ul class="about-fact-grid">
+                <li class="about-fact">
+                    <span class="about-fact-icon" aria-hidden="true"><i class="fa-solid fa-location-dot"></i></span>
+                    <p class="about-fact-label" data-i18n="about.from">From</p>
+                    <p class="about-fact-value" data-i18n="about.fromValue">Algeria</p>
+                    <p class="about-fact-native" dir="auto" data-i18n="about.fromNative">الجزائر</p>
+                </li>
+                <li class="about-fact">
+                    <span class="about-fact-icon" aria-hidden="true"><i class="fa-solid fa-language"></i></span>
+                    <p class="about-fact-label" data-i18n="about.languages">Languages</p>
+                    <p class="about-fact-value" data-i18n="about.languagesValue">Arabic &amp; English</p>
+                    <p class="about-fact-native" dir="auto" data-i18n="about.languagesNative">العربية والإنجليزية</p>
+                </li>
+                <li class="about-fact">
+                    <span class="about-fact-icon" aria-hidden="true"><i class="fa-solid fa-graduation-cap"></i></span>
+                    <p class="about-fact-label" data-i18n="about.currently">Currently</p>
+                    <p class="about-fact-value" data-i18n="about.currentlyValue">Computer Science degree</p>
+                    <p class="about-fact-native" dir="auto" data-i18n="about.currentlyNative">علوم الحاسوب</p>
+                </li>
+            </ul>
+        </section>
+
+
         <section class="about-section" aria-labelledby="about-contact">
-            <h2 id="about-contact" data-i18n="about.contact">Contact</h2>
-            <p data-i18n="about.contactNote">I'm here.</p>
+            <h2 class="about-section-title" id="about-contact" data-i18n="about.contact">Contact</h2>
+            <p class="about-contact-note" data-i18n="about.contactNote">The quickest ways to reach me.</p>
 
             <ul class="about-contacts">
                 <li>

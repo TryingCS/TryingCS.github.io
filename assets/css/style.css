@@ -483,7 +483,8 @@ html[dir="rtl"] .tag { font-size: 0.78rem; }
     margin: 1rem 0 3rem;
 }
 
-.uses-eyebrow {
+.uses-eyebrow,
+.about-eyebrow {
     display: inline-flex;
     align-items: center;
     gap: 0.65rem;
@@ -495,7 +496,8 @@ html[dir="rtl"] .tag { font-size: 0.78rem; }
     color: var(--accent-2);
 }
 
-.uses-eyebrow::before {
+.uses-eyebrow::before,
+.about-eyebrow::before {
     content: "";
     width: 2.2rem;
     height: 1px;
@@ -503,7 +505,8 @@ html[dir="rtl"] .tag { font-size: 0.78rem; }
     opacity: 0.75;
 }
 
-.uses-hero h1 {
+.uses-hero h1,
+.about-hero h1 {
     margin: 0 0 1rem;
     font-size: clamp(2.1rem, 4.4vw, 3.4rem);
     font-weight: 700;
@@ -515,7 +518,8 @@ html[dir="rtl"] .tag { font-size: 0.78rem; }
     -webkit-text-fill-color: transparent;
 }
 
-.uses-lede {
+.uses-lede,
+.about-lede {
     max-width: 54ch;
     margin: 0;
     font-size: 1.02rem;
@@ -652,35 +656,143 @@ html[dir="rtl"] .tag { font-size: 0.78rem; }
 }
 
 /* Mirror the headline wash; Arabic has no letter case and no joins to space out. */
-html[dir="rtl"] .uses-hero h1 {
+html[dir="rtl"] .uses-hero h1,
+html[dir="rtl"] .about-hero h1 {
     background-image: linear-gradient(260deg, var(--text-main) 0%, var(--text-main) 24%, var(--accent) 64%, var(--accent-2) 100%);
 }
 html[dir="rtl"] .uses-eyebrow,
+html[dir="rtl"] .about-eyebrow,
 html[dir="rtl"] .uses-item dt {
     letter-spacing: normal;
     text-transform: none;
 }
-html[dir="rtl"] .uses-eyebrow { font-size: 0.8rem; }
+html[dir="rtl"] .uses-eyebrow,
+html[dir="rtl"] .about-eyebrow { font-size: 0.8rem; }
 
 /* --- ABOUT PAGE --- */
 .about-hero {
-    text-align: start;
-    margin-bottom: 3rem;
-}
-
-.about-hero .subtitle { margin: 0; }
-
-.about-section h2 {
-    margin: 0 0 0.6rem;
-    font-size: 0.74rem;
-    font-weight: 600;
-    letter-spacing: 0.2em;
-    text-transform: uppercase;
-    color: var(--accent-2);
-}
-
-.about-section p {
     max-width: 60ch;
+    margin: 1rem 0 3.5rem;
+    text-align: start;
+}
+
+/* Sections stack like sheets: a titled block, then air before the next. */
+.about-facts,
+.about-section { margin: 0 0 3.25rem; }
+
+.about-section:last-child { margin-bottom: 0; }
+
+/* The heading's rule carries the eye across from the title to the content. */
+.about-section-title {
+    display: flex;
+    align-items: center;
+    gap: 1.1rem;
+    margin: 0 0 1.5rem;
+    font-size: 1.05rem;
+    font-weight: 650;
+    letter-spacing: 0.02em;
+    color: var(--text-main);
+}
+
+.about-section-title::after {
+    content: "";
+    flex: 1 1 auto;
+    height: 1px;
+    background-image: linear-gradient(90deg, var(--navbar-border), transparent);
+}
+
+.about-fact-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.about-fact {
+    --fact-hue: var(--accent);
+    position: relative;
+    overflow: hidden;
+    padding: 1.4rem 1.5rem 1.5rem;
+    border-radius: 1rem;
+    border: 1px solid var(--navbar-border);
+    background-color: var(--card-bg);
+    background-image: radial-gradient(120% 90% at 100% 0%, var(--card-sheen), transparent 62%);
+    box-shadow: 0 12px 30px -22px var(--shadow);
+    transition: border-color 0.25s ease, background-color 0.3s ease;
+}
+
+.about-fact:nth-child(2) { --fact-hue: var(--accent-3); }
+.about-fact:nth-child(3) { --fact-hue: var(--accent-2); }
+
+/* The same hairline as the uses panels, in this card's own hue. */
+.about-fact::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    inset-inline: 0;
+    height: 2px;
+    background-image: linear-gradient(90deg, transparent, color-mix(in srgb, var(--fact-hue) 70%, transparent), transparent);
+}
+
+.about-fact:hover {
+    border-color: color-mix(in srgb, var(--fact-hue) 42%, var(--navbar-border));
+}
+
+.about-fact-icon {
+    display: grid;
+    place-items: center;
+    width: 2.3rem;
+    height: 2.3rem;
+    margin-bottom: 1rem;
+    border-radius: 0.65rem;
+    font-size: 0.9rem;
+    color: var(--fact-hue);
+    background-color: color-mix(in srgb, var(--fact-hue) 12%, transparent);
+    border: 1px solid color-mix(in srgb, var(--fact-hue) 30%, transparent);
+}
+
+.about-fact-label {
+    margin: 0;
+    font-size: 0.85rem;
+    color: var(--text-sub);
+}
+
+.about-fact-value {
+    margin: 0.15rem 0 0;
+    font-size: clamp(1.25rem, 2.2vw, 1.55rem);
+    font-weight: 650;
+    line-height: 1.2;
+    color: var(--text-main);
+}
+
+/* The same answer in the other script, set quieter beneath it. */
+.about-fact-native {
+    margin: 0.35rem 0 0;
+    font-family: "Noto Sans Arabic", "Noto Naskh Arabic", "Segoe UI", Tahoma, system-ui, sans-serif;
+    font-size: 1rem;
+    color: var(--fact-hue);
+}
+
+.about-prose {
+    max-width: 62ch;
+    padding-inline-start: 1.35rem;
+    border-inline-start: 2px solid color-mix(in srgb, var(--accent-3) 55%, transparent);
+}
+
+.about-prose p {
+    margin: 0 0 1rem;
+    font-size: 1.03rem;
+    line-height: 1.75;
+    color: var(--text-sub);
+}
+
+.about-prose p:last-child { margin-bottom: 0; }
+
+.about-contact-note {
+    max-width: 60ch;
+    margin: 0 0 1.4rem;
     color: var(--text-sub);
 }
 
@@ -688,12 +800,16 @@ html[dir="rtl"] .uses-eyebrow { font-size: 0.8rem; }
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
     gap: 1rem;
-    margin: 1.75rem 0 0;
+    margin: 0;
     padding: 0;
     list-style: none;
 }
 
+.about-contacts > li:nth-child(1) .about-contact { --contact-hue: var(--accent); }
+.about-contacts > li:nth-child(2) .about-contact { --contact-hue: var(--accent-2); }
+
 .about-contact {
+    --contact-hue: var(--accent);
     display: flex;
     align-items: center;
     gap: 0.85rem;
@@ -711,7 +827,8 @@ html[dir="rtl"] .uses-eyebrow { font-size: 0.8rem; }
     color: var(--text-main);
     text-decoration: none;
     transform: translateY(-2px);
-    border-color: color-mix(in srgb, var(--accent) 45%, var(--navbar-border));
+    border-color: color-mix(in srgb, var(--contact-hue) 45%, var(--navbar-border));
+    box-shadow: 0 12px 26px -18px color-mix(in srgb, var(--contact-hue) 55%, transparent);
 }
 
 .about-contact:focus-visible {
@@ -719,7 +836,7 @@ html[dir="rtl"] .uses-eyebrow { font-size: 0.8rem; }
     outline-offset: 2px;
 }
 
-.about-contact i { color: var(--accent); font-size: 1.1rem; }
+.about-contact i { color: var(--contact-hue); font-size: 1.1rem; }
 
 .about-contact-label { font-weight: 600; }
 
@@ -730,7 +847,17 @@ html[dir="rtl"] .uses-eyebrow { font-size: 0.8rem; }
     overflow-wrap: anywhere;
 }
 
-html[dir="rtl"] .about-section h2 {
+html[dir="rtl"] .about-section-title {
     letter-spacing: normal;
-    text-transform: none;
+}
+
+/* Mirror the heading rule so it runs away from the title in both directions. */
+html[dir="rtl"] .about-section-title::after {
+    background-image: linear-gradient(270deg, var(--navbar-border), transparent);
+}
+
+@media (max-width: 560px) {
+    .about-hero { margin-bottom: 2.75rem; }
+    .about-fact { padding: 1.2rem 1.2rem 1.3rem; }
+    .about-prose { padding-inline-start: 1rem; }
 }
