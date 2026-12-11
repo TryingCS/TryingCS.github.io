@@ -898,13 +898,14 @@ html[dir="rtl"] .about-eyebrow { font-size: 0.8rem; }
 
 .about-contact i { color: var(--contact-hue); font-size: 1.1rem; }
 
-.about-contact-label { font-weight: 600; }
+.about-contact-label { font-weight: 600; flex-grow: 1;}
 
 .about-contact-value {
-    margin-inline-start: auto;
     font-size: 0.85rem;
     color: var(--text-sub);
     overflow-wrap: anywhere;
+        text-align: end;
+
 }
 
 html[dir="rtl"] .about-section-title {
