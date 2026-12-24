@@ -82,7 +82,7 @@
         laptop: { label: 'Laptop', value: 'HP EliteBook x360 830 G7 Notebook PC' },
         phone: { label: 'Smartphone', value: 'Xiaomi Redmi Note 8' },
         os: { label: 'OS', value: 'Linux Mint (Cinnamon DE)' },
-        editor: { label: 'Editor', value: 'Visual Studio Code' },
+        editor: { label: 'Editor', value: 'Zed' },
         notes: { label: 'Notes and Docs', value: 'Obsidian' },
         terminal: { label: 'Terminal Emulator', value: 'Gnome Terminal' },
         browser: { label: 'Browsers', value: 'Brave Origin and Ladybird' },
@@ -191,7 +191,7 @@
         laptop: { label: 'الحاسوب المحمول', value: 'HP EliteBook x360 830 G7 Notebook PC' },
         phone: { label: 'الهاتف', value: 'Xiaomi Redmi Note 8' },
         os: { label: 'نظام التشغيل', value: 'Linux Mint (بيئة Cinnamon)' },
-        editor: { label: 'المحرر', value: 'Visual Studio Code' },
+        editor: { label: 'المحرر', value: 'Zed' },
         notes: { label: 'الملاحظات والتوثيق', value: 'Obsidian' },
         terminal: { label: 'الطرفية', value: 'Gnome Terminal' },
         browser: { label: 'المتصفحات', value: 'Brave Origin و Ladybird' }
